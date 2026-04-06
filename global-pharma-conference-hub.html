@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Global Pharma Conference Hub 2026</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --primary: #6366f1;
+    --primary-dark: #4f46e5;
+    --accent: #ec4899;
+    --success: #10b981;
+    --warning: #f59e0b;
+    --danger: #ef4444;
+    --text: #1e293b;
+    --text-light: #64748b;
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --border: #e2e8f0;
+  }
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* Animated Hero */
+  .hero {
+    background: linear-gradient(-45deg, #6366f1, #8b5cf6, #ec4899, #f59e0b);
+    background-size: 400% 400%;
+    animation: gradient 15s ease infinite;
+    color: white;
+    padding: 56px 24px 48px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  @keyframes gradient {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 20% 50%, rgba(255,255,255,0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255,255,255,0.1) 0%, transparent 50%);
+  }
+  .hero-content { position: relative; z-index: 1; }
+  .hero-badge {
+    display: inline-block;
+    padding: 6px 16px;
+    background: rgba(255,255,255,0.2);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 100px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .hero h1 {
+    font-size: 2.8rem;
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    margin-bottom: 12px;
+    text-shadow: 0 2px 20px rgba(0,0,0,0.15);
+  }
+  .hero .tagline {
+    font-size: 1.15rem;
+    font-weight: 300;
+    opacity: 0.95;
+    max-width: 640px;
+    margin: 0 auto 28px;
+  }
+  .stats-bar {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+  }
+  .stat-card {
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.25);
+    padding: 14px 24px;
+    border-radius: 16px;
+    min-width: 110px;
+    transition: transform 0.2s;
+  }
+  .stat-card:hover { transform: translateY(-4px); }
+  .stat-num { font-size: 1.9rem; font-weight: 800; line-height: 1; }
+  .stat-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.85; margin-top: 4px; }
+
+  /* Container */
+  .container { max-width: 1300px; margin: 0 auto; padding: 24px 20px; }
+
+  /* Control Panel */
+  .control-panel {
+    background: white;
+    border-radius: 20px;
+    padding: 24px;
+    margin-bottom: 24px;
+    box-shadow: 0 4px 24px rgba(99, 102, 241, 0.08);
+    position: sticky;
+    top: 12px;
+    z-index: 100;
+  }
+  .search-wrapper { position: relative; margin-bottom: 18px; }
+  .search-box {
+    width: 100%;
+    padding: 14px 20px 14px 52px;
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    font-size: 1rem;
+    font-family: inherit;
+    transition: all 0.2s;
+    background: #f8fafc;
+  }
+  .search-box:focus {
+    outline: none;
+    border-color: var(--primary);
+    background: white;
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+  }
+  .search-icon {
+    position: absolute;
+    left: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-light);
+    pointer-events: none;
+  }
+
+  .filter-section { margin-bottom: 14px; }
+  .filter-section:last-child { margin-bottom: 0; }
+  .filter-heading {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-light);
+    margin-bottom: 8px;
+  }
+  .filter-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .chip {
+    padding: 7px 14px;
+    border-radius: 100px;
+    border: 2px solid var(--border);
+    background: white;
+    cursor: pointer;
+    font-size: 0.82rem;
+    font-weight: 600;
+    font-family: inherit;
+    transition: all 0.2s;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .chip:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+    transform: translateY(-1px);
+  }
+  .chip.active {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: white;
+    border-color: transparent;
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.25);
+  }
+  .chip .count {
+    background: rgba(0,0,0,0.08);
+    padding: 1px 7px;
+    border-radius: 100px;
+    font-size: 0.7rem;
+    font-weight: 700;
+  }
+  .chip.active .count { background: rgba(255,255,255,0.3); }
+
+  /* Results header */
+  .results-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    padding: 0 4px;
+  }
+  .results-count {
+    font-size: 0.9rem;
+    color: var(--text-light);
+    font-weight: 500;
+  }
+  .results-count strong { color: var(--primary); font-weight: 800; font-size: 1.05rem; }
+  .sort-select {
+    padding: 6px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: white;
+    font-size: 0.85rem;
+    font-family: inherit;
+    cursor: pointer;
+  }
+
+  /* Event Cards Grid */
+  .events-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 20px;
+  }
+
+  .card {
+    background: white;
+    border-radius: 18px;
+    padding: 22px;
+    box-shadow: 0 2px 12px rgba(15, 23, 42, 0.06);
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+  }
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.1);
+    border-color: var(--primary);
+  }
+  .card:hover::before { transform: scaleX(1); }
+
+  .card.priority-H::before { background: linear-gradient(90deg, #10b981, #059669); transform: scaleX(1); }
+  .card.priority-M::before { background: linear-gradient(90deg, #f59e0b, #d97706); }
+
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .card-title {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: var(--text);
+    line-height: 1.3;
+    flex: 1;
+  }
+  .card-num {
+    background: #f1f5f9;
+    color: var(--text-light);
+    padding: 2px 9px;
+    border-radius: 8px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .organizer {
+    font-size: 0.82rem;
+    color: var(--text-light);
+    margin-bottom: 12px;
+    font-style: italic;
+  }
+
+  .card-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+  .pill {
+    padding: 4px 11px;
+    border-radius: 100px;
+    font-size: 0.73rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .pill-date { background: #ede9fe; color: #6d28d9; }
+  .pill-location { background: #fef3c7; color: #92400e; }
+  .pill-mode-In-person { background: #dbeafe; color: #1e40af; }
+  .pill-mode-Hybrid { background: #fce7f3; color: #be185d; }
+  .pill-mode-Virtual { background: #d1fae5; color: #065f46; }
+  .pill-cost { background: #f1f5f9; color: #475569; }
+  .pill-free { background: #d1fae5; color: #065f46; }
+  .pill-type { background: #e0e7ff; color: #4338ca; }
+
+  .focus-box {
+    background: linear-gradient(135deg, #f8fafc, #f1f5f9);
+    border-left: 3px solid var(--primary);
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    color: #475569;
+    margin-bottom: 12px;
+  }
+  .focus-label {
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--primary);
+    display: block;
+    margin-bottom: 3px;
+  }
+
+  .deadline-alert {
+    background: #fef2f2;
+    border-left: 3px solid var(--danger);
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 0.78rem;
+    color: #991b1b;
+    margin-bottom: 12px;
+    font-weight: 600;
+  }
+
+  .dept-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+  }
+  .dept-tag {
+    padding: 3px 10px;
+    border-radius: 6px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    background: #f1f5f9;
+    color: #475569;
+  }
+
+  .credibility {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    font-size: 0.78rem;
+    color: var(--warning);
+    font-weight: 700;
+  }
+
+  .priority-ribbon {
+    position: absolute;
+    top: 14px;
+    right: -30px;
+    background: var(--success);
+    color: white;
+    padding: 3px 34px;
+    font-size: 0.65rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    transform: rotate(45deg);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  }
+
+  .no-results {
+    text-align: center;
+    padding: 80px 20px;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 2px 12px rgba(15, 23, 42, 0.06);
+  }
+  .no-results-icon { font-size: 3rem; margin-bottom: 12px; }
+  .no-results h3 { font-size: 1.3rem; margin-bottom: 8px; }
+  .no-results p { color: var(--text-light); }
+
+  .footer {
+    text-align: center;
+    padding: 40px 24px 24px;
+    color: var(--text-light);
+    font-size: 0.85rem;
+  }
+  .hidden { display: none !important; }
+
+  @media (max-width: 768px) {
+    .hero h1 { font-size: 1.9rem; }
+    .hero .tagline { font-size: 0.95rem; }
+    .stat-card { padding: 10px 16px; min-width: 90px; }
+    .stat-num { font-size: 1.5rem; }
+    .events-grid { grid-template-columns: 1fr; }
+    .control-panel { padding: 18px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">✨ Interactive Events Hub</div>
+    <h1>Global Pharma Conference Hub</h1>
+    <p class="tagline">Your interactive guide to 25 premier India & global pharma events for Supply, Manufacturing, QA, R&D, and more.</p>
+    <div class="stats-bar">
+      <div class="stat-card"><div class="stat-num">25</div><div class="stat-label">Events</div></div>
+      <div class="stat-card"><div class="stat-num">9</div><div class="stat-label">Cities</div></div>
+      <div class="stat-card"><div class="stat-num">18</div><div class="stat-label">High Priority</div></div>
+      <div class="stat-card"><div class="stat-num">10+</div><div class="stat-label">Departments</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+  <div class="control-panel">
+    <div class="search-wrapper">
+      <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" class="search-box" id="searchBox" placeholder="Search events, cities, organizers, focus areas...">
+    </div>
+
+    <div class="filter-section">
+      <div class="filter-heading">🏢 Department / Audience</div>
+      <div class="filter-row" id="deptFilters"></div>
+    </div>
+
+    <div class="filter-section">
+      <div class="filter-heading">📍 City</div>
+      <div class="filter-row" id="cityFilters"></div>
+    </div>
+
+    <div class="filter-section">
+      <div class="filter-heading">🎯 Event Type</div>
+      <div class="filter-row" id="typeFilters"></div>
+    </div>
+
+    <div class="filter-section">
+      <div class="filter-heading">⚡ Quick Filters</div>
+      <div class="filter-row" id="quickFilters"></div>
+    </div>
+  </div>
+
+  <div class="results-header">
+    <div class="results-count"><strong id="resultCount">25</strong> events found</div>
+    <select class="sort-select" id="sortSelect">
+      <option value="date">Sort by Date</option>
+      <option value="name">Sort by Name</option>
+      <option value="credibility">Sort by Credibility</option>
+      <option value="priority">Sort by Priority</option>
+    </select>
+  </div>
+
+  <div id="eventsContainer" class="events-grid"></div>
+  <div class="no-results hidden" id="noResults">
+    <div class="no-results-icon">🔍</div>
+    <h3>No events match your filters</h3>
+    <p>Try adjusting your search or clearing some filters.</p>
+  </div>
+</div>
+
+<div class="footer">
+  Global Pharma Conference Hub &middot; Curated for Supply, Manufacturing & Cross-Functional Teams<br>
+  Source: Global Conference Research &middot; 2026 Calendar
+</div>
+
+<script>
+const EVENTS = [
+  {id:1,name:"CPhI India 2026",org:"Informa Markets (~30+ yrs)",type:"Trade Show",dates:"23–25 Nov 2026",month:"Nov 2026",monthSort:11,city:"Delhi",mode:"In-person",pricing:"$$$",absDeadline:"~Jun–Aug 2026",regDeadline:"~Oct 2026",focus:"APIs, CDMO, Regulatory",audience:["QA","Supply","R&D"],cred:5,priority:"H",notes:"Flagship India pharma event"},
+  {id:2,name:"PMEC India 2026",org:"Informa Markets",type:"Expo",dates:"24–26 Nov 2026",month:"Nov 2026",monthSort:11,city:"Greater Noida",mode:"In-person",pricing:"$$$",absDeadline:"~Jun–Aug",regDeadline:"~Oct",focus:"GMP equipment, cleanrooms",audience:["Engineering","QA"],cred:5,priority:"H",notes:"Co-located with CPhI"},
+  {id:3,name:"BioAsia 2027 (Expected)",org:"Govt Telangana (~20+ yrs)",type:"Conference",dates:"Feb 2027 (est.)",month:"Feb 2027",monthSort:14,city:"Hyderabad",mode:"Hybrid",pricing:"$$",absDeadline:"~Nov 2026",regDeadline:"~Jan 2027",focus:"AI, Biotech, Manufacturing",audience:["Executive","R&D"],cred:5,priority:"H",notes:"Strong policy + AI focus"},
+  {id:4,name:"India Pharma Expo 2026",org:"Pharma Exhibition Org",type:"Expo",dates:"Apr 2026",month:"Apr 2026",monthSort:4,city:"Hyderabad",mode:"In-person",pricing:"$$",absDeadline:"",regDeadline:"",focus:"Pharma manufacturing",audience:["QA","Production"],cred:4,priority:"H",notes:"HITEX venue"},
+  {id:5,name:"ISCR Annual Conference 2026",org:"ISCR (~20 yrs)",type:"Clinical",dates:"~Sep 2026",month:"Sep 2026",monthSort:9,city:"Mumbai",mode:"Hybrid",pricing:"$$",absDeadline:"~May",regDeadline:"~Aug",focus:"GCP, Clinical Ops",audience:["Clinical QA"],cred:5,priority:"H",notes:"Strong GCP focus"},
+  {id:6,name:"IPA Congress 2026",org:"Indian Pharmaceutical Association (~80 yrs)",type:"Congress",dates:"~Dec 2026",month:"Dec 2026",monthSort:12,city:"India",mode:"In-person",pricing:"$$",absDeadline:"~Jul",regDeadline:"~Oct",focus:"Pharma policy, QA",audience:["QA","Regulatory"],cred:5,priority:"H",notes:"Historic body"},
+  {id:7,name:"CII Pharma Summit 2026",org:"Confederation of Indian Industry (~125 yrs)",type:"Summit",dates:"~Aug 2026",month:"Aug 2026",monthSort:8,city:"Delhi",mode:"Hybrid",pricing:"$$$",absDeadline:"",regDeadline:"",focus:"Policy, manufacturing",audience:["Leadership"],cred:5,priority:"H",notes:"Govt + industry alignment"},
+  {id:8,name:"FICCI Pharma Summit 2026",org:"FICCI (~100 yrs)",type:"Summit",dates:"~Oct 2026",month:"Oct 2026",monthSort:10,city:"Delhi",mode:"Hybrid",pricing:"$$$",absDeadline:"",regDeadline:"",focus:"Regulatory, exports",audience:["QA","Regulatory"],cred:5,priority:"H",notes:"CDSCO participation likely"},
+  {id:9,name:"ISPE India Annual Conference 2026",org:"ISPE (~40 yrs)",type:"Conference",dates:"~Dec 2026",month:"Dec 2026",monthSort:12,city:"Hyderabad",mode:"Hybrid",pricing:"$$",absDeadline:"~Aug",regDeadline:"~Nov",focus:"GMP, validation",audience:["QA","Engineering"],cred:5,priority:"H",notes:"Strong GMP relevance"},
+  {id:10,name:"PDA India Annual Meeting 2026",org:"Parenteral Drug Association (~75 yrs)",type:"Conference",dates:"~Sep 2026",month:"Sep 2026",monthSort:9,city:"Mumbai",mode:"Hybrid",pricing:"$$",absDeadline:"~Jun",regDeadline:"~Aug",focus:"Sterile GMP",audience:["QA"],cred:5,priority:"H",notes:"Inspection readiness focus"},
+  {id:11,name:"Pharmatech & LabTech Expo 2026",org:"Industry Org",type:"Expo",dates:"~May 2026",month:"May 2026",monthSort:5,city:"Mumbai",mode:"In-person",pricing:"$$",absDeadline:"",regDeadline:"",focus:"Lab tech, GMP",audience:["QC","QA"],cred:3,priority:"M",notes:"Growing event"},
+  {id:12,name:"BioProcess India 2026",org:"Industry Org",type:"Conference",dates:"~Jul 2026",month:"Jul 2026",monthSort:7,city:"Bangalore",mode:"Hybrid",pricing:"$$",absDeadline:"~Apr",regDeadline:"~Jun",focus:"Biologics",audience:["R&D"],cred:4,priority:"H",notes:"Bangalore relevance"},
+  {id:13,name:"Indian Biologics & Biosimilars Conf 2026",org:"ABLE (~20 yrs)",type:"Conference",dates:"~Nov 2026",month:"Nov 2026",monthSort:11,city:"Bangalore",mode:"Hybrid",pricing:"$$",absDeadline:"~Jul",regDeadline:"~Sep",focus:"Biosimilars, GMP",audience:["QA","R&D"],cred:4,priority:"H",notes:"Strong fit for biosimilars teams"},
+  {id:14,name:"NASSCOM Healthcare AI Summit 2026",org:"NASSCOM",type:"Summit",dates:"~Jun 2026",month:"Jun 2026",monthSort:6,city:"Bangalore",mode:"Hybrid",pricing:"$$",absDeadline:"",regDeadline:"",focus:"AI in pharma",audience:["Digital QA"],cred:4,priority:"H",notes:"AI transformation"},
+  {id:15,name:"India Health Summit 2026",org:"FICCI",type:"Summit",dates:"~Sep 2026",month:"Sep 2026",monthSort:9,city:"Delhi",mode:"Hybrid",pricing:"$$",absDeadline:"",regDeadline:"",focus:"Digital health",audience:["Regulatory"],cred:4,priority:"M",notes:"Policy heavy"},
+  {id:16,name:"Pharma Logistics & Cold Chain Summit 2026",org:"CII",type:"Conference",dates:"~Jul 2026",month:"Jul 2026",monthSort:7,city:"Mumbai",mode:"Hybrid",pricing:"$$",absDeadline:"",regDeadline:"",focus:"Cold chain",audience:["Supply","QA"],cred:4,priority:"H",notes:"Shipment excursion relevance"},
+  {id:17,name:"IQVIA India Supply Chain Forum 2026",org:"IQVIA",type:"Forum",dates:"~Oct 2026",month:"Oct 2026",monthSort:10,city:"Bangalore",mode:"Hybrid",pricing:"$$",absDeadline:"",regDeadline:"",focus:"Data, supply",audience:["QA","Supply"],cred:4,priority:"H",notes:"Data-driven QA"},
+  {id:18,name:"CDSCO Stakeholder Workshop 2026",org:"CDSCO",type:"Regulatory",dates:"Rolling",month:"Rolling",monthSort:99,city:"Delhi",mode:"Hybrid",pricing:"Free",absDeadline:"Open",regDeadline:"Rolling",focus:"Regulatory updates",audience:["QA","Regulatory"],cred:5,priority:"H",notes:"Critical regulatory engagement"},
+  {id:19,name:"India Clinical Research Conf 2026",org:"ICRA",type:"Conference",dates:"~Nov 2026",month:"Nov 2026",monthSort:11,city:"Delhi",mode:"Hybrid",pricing:"$$",absDeadline:"~Jul",regDeadline:"~Sep",focus:"GCP",audience:["Clinical QA"],cred:4,priority:"H",notes:"CRO ecosystem"},
+  {id:20,name:"ACRO India Summit 2026",org:"ACRO",type:"Summit",dates:"~Oct 2026",month:"Oct 2026",monthSort:10,city:"Mumbai",mode:"Hybrid",pricing:"$$",absDeadline:"",regDeadline:"",focus:"CRO oversight",audience:["QA"],cred:4,priority:"H",notes:"Vendor oversight"},
+  {id:21,name:"Pharmtech India 2026",org:"Industry Org",type:"Expo",dates:"~Jun 2026",month:"Jun 2026",monthSort:6,city:"Mumbai",mode:"In-person",pricing:"$$",absDeadline:"",regDeadline:"",focus:"Manufacturing",audience:["Engineering"],cred:3,priority:"M",notes:"Equipment focus"},
+  {id:22,name:"India Pharma & Medical Expo 2027",org:"Industry Org",type:"Expo",dates:"~Feb 2027",month:"Feb 2027",monthSort:14,city:"Chennai",mode:"In-person",pricing:"$$",absDeadline:"",regDeadline:"",focus:"Pharma manufacturing",audience:["QA"],cred:3,priority:"M",notes:"Regional event"},
+  {id:23,name:"CII Life Sciences Summit 2027",org:"CII",type:"Summit",dates:"~Mar 2027",month:"Mar 2027",monthSort:15,city:"Delhi",mode:"Hybrid",pricing:"$$$",absDeadline:"",regDeadline:"",focus:"Biopharma strategy",audience:["Leadership"],cred:5,priority:"H",notes:"Policy influence"},
+  {id:24,name:"BioAsia 2026 (baseline ref)",org:"Govt Telangana",type:"Conference",dates:"Feb 2026",month:"Feb 2026",monthSort:2,city:"Hyderabad",mode:"Hybrid",pricing:"$$",absDeadline:"Closed",regDeadline:"Closed",focus:"AI + biotech",audience:["Executive"],cred:5,priority:"H",notes:"Benchmark reference"},
+  {id:25,name:"GMP Inspection Readiness Forum India",org:"ISPE/PDA (various)",type:"Workshop",dates:"Rolling",month:"Rolling",monthSort:99,city:"Hyderabad/Mumbai",mode:"Hybrid",pricing:"$$",absDeadline:"Rolling",regDeadline:"Rolling",focus:"FDA/EMA inspections",audience:["QA"],cred:4,priority:"H",notes:"Direct inspection prep"},
+];
+
+// Extract unique departments, cities, types
+const ALL_DEPTS = [...new Set(EVENTS.flatMap(e => e.audience))].sort();
+const ALL_CITIES = [...new Set(EVENTS.map(e => e.city))].sort();
+const ALL_TYPES = [...new Set(EVENTS.map(e => e.type))].sort();
+
+let activeDept = "All", activeCity = "All", activeType = "All", activeQuick = null, searchQuery = "", sortBy = "date";
+
+function init() {
+  renderFilters('deptFilters', ['All', ...ALL_DEPTS], e => e.audience.includes, 'dept');
+  renderFilters('cityFilters', ['All', ...ALL_CITIES], (e, v) => e.city === v, 'city');
+  renderFilters('typeFilters', ['All', ...ALL_TYPES], (e, v) => e.type === v, 'type');
+  renderQuickFilters();
+  document.getElementById('searchBox').addEventListener('input', e => { searchQuery = e.target.value.toLowerCase(); render(); });
+  document.getElementById('sortSelect').addEventListener('change', e => { sortBy = e.target.value; render(); });
+  render();
+}
+
+function renderFilters(containerId, values, matchFn, type) {
+  const row = document.getElementById(containerId);
+  row.innerHTML = '';
+  values.forEach(val => {
+    const count = val === "All" ? EVENTS.length : EVENTS.filter(e => {
+      if (type === 'dept') return e.audience.includes(val);
+      if (type === 'city') return e.city === val;
+      if (type === 'type') return e.type === val;
+    }).length;
+    const chip = document.createElement('button');
+    chip.className = 'chip' + ((type === 'dept' && val === activeDept) || (type === 'city' && val === activeCity) || (type === 'type' && val === activeType) ? ' active' : '');
+    chip.innerHTML = `${val} <span class="count">${count}</span>`;
+    chip.onclick = () => {
+      if (type === 'dept') activeDept = val;
+      if (type === 'city') activeCity = val;
+      if (type === 'type') activeType = val;
+      row.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+      render();
+    };
+    row.appendChild(chip);
+  });
+}
+
+function renderQuickFilters() {
+  const row = document.getElementById('quickFilters');
+  const quick = [
+    { key: 'high', label: '🌟 High Priority' },
+    { key: 'flagship', label: '🏆 Flagship (Cred 5)' },
+    { key: 'hybrid', label: '💻 Hybrid Events' },
+    { key: 'free', label: '🎁 Free' },
+    { key: 'deadline', label: '⏰ Abstract Deadlines' },
+  ];
+  quick.forEach(q => {
+    const chip = document.createElement('button');
+    chip.className = 'chip';
+    chip.textContent = q.label;
+    chip.onclick = () => {
+      if (activeQuick === q.key) { activeQuick = null; chip.classList.remove('active'); }
+      else {
+        activeQuick = q.key;
+        row.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+      }
+      render();
+    };
+    row.appendChild(chip);
+  });
+}
+
+function filterEvents() {
+  let result = EVENTS.filter(e => {
+    if (activeDept !== "All" && !e.audience.includes(activeDept)) return false;
+    if (activeCity !== "All" && e.city !== activeCity) return false;
+    if (activeType !== "All" && e.type !== activeType) return false;
+    if (activeQuick === 'high' && e.priority !== 'H') return false;
+    if (activeQuick === 'flagship' && e.cred !== 5) return false;
+    if (activeQuick === 'hybrid' && e.mode !== 'Hybrid') return false;
+    if (activeQuick === 'free' && e.pricing !== 'Free') return false;
+    if (activeQuick === 'deadline' && !e.absDeadline) return false;
+    if (searchQuery) {
+      const hay = `${e.name} ${e.org} ${e.city} ${e.focus} ${e.audience.join(' ')} ${e.type} ${e.dates} ${e.notes}`.toLowerCase();
+      if (!hay.includes(searchQuery)) return false;
+    }
+    return true;
+  });
+  if (sortBy === 'date') result.sort((a,b) => a.monthSort - b.monthSort);
+  if (sortBy === 'name') result.sort((a,b) => a.name.localeCompare(b.name));
+  if (sortBy === 'credibility') result.sort((a,b) => b.cred - a.cred);
+  if (sortBy === 'priority') result.sort((a,b) => (a.priority === 'H' ? 0 : 1) - (b.priority === 'H' ? 0 : 1));
+  return result;
+}
+
+function render() {
+  const filtered = filterEvents();
+  const container = document.getElementById('eventsContainer');
+  const noResults = document.getElementById('noResults');
+  document.getElementById('resultCount').textContent = filtered.length;
+
+  if (filtered.length === 0) {
+    container.innerHTML = '';
+    noResults.classList.remove('hidden');
+    return;
+  }
+  noResults.classList.add('hidden');
+
+  container.innerHTML = filtered.map(e => {
+    const stars = '★'.repeat(e.cred) + '☆'.repeat(5 - e.cred);
+    const modeClass = `pill-mode-${e.mode.replace(/\s/g, '-')}`;
+    const costClass = e.pricing === 'Free' ? 'pill-free' : 'pill-cost';
+    return `
+      <div class="card priority-${e.priority}">
+        ${e.priority === 'H' ? '<div class="priority-ribbon">Top Pick</div>' : ''}
+        <div class="card-header">
+          <div class="card-title">${e.name}</div>
+          <div class="card-num">#${e.id}</div>
+        </div>
+        <div class="organizer">${e.org}</div>
+        <div class="card-meta">
+          <span class="pill pill-date">📅 ${e.dates}</span>
+          <span class="pill pill-location">📍 ${e.city}</span>
+          <span class="pill ${modeClass}">${e.mode === 'Virtual' ? '💻' : e.mode === 'Hybrid' ? '🔀' : '🏢'} ${e.mode}</span>
+          <span class="pill ${costClass}">${e.pricing === 'Free' ? '🎁' : '💰'} ${e.pricing}</span>
+          <span class="pill pill-type">${e.type}</span>
+        </div>
+        <div class="focus-box">
+          <span class="focus-label">Focus Areas</span>
+          ${e.focus}
+        </div>
+        ${e.absDeadline && e.absDeadline !== 'Closed' && e.absDeadline !== 'Open' && e.absDeadline !== 'Rolling' ? `<div class="deadline-alert">⏰ Abstract Deadline: ${e.absDeadline}</div>` : ''}
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <span class="credibility">${stars} ${e.cred}/5</span>
+          <span style="font-size:0.72rem;color:var(--text-light);font-style:italic;">${e.notes}</span>
+        </div>
+        <div class="dept-tags">
+          ${e.audience.map(a => `<span class="dept-tag">${a}</span>`).join('')}
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+init();
+</script>
+</body>
+</html>
